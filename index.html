@@ -67,6 +67,7 @@ body.menu #menu{clip-path:circle(150% at calc(100% - 46px) 45px)}
 #menu a i{font-style:italic}
 body.menu #menu a{opacity:1;transform:none}
 body.menu #menu a:nth-child(2){transition-delay:.06s}body.menu #menu a:nth-child(3){transition-delay:.12s}body.menu #menu a:nth-child(4){transition-delay:.18s}body.menu #menu a:nth-child(5){transition-delay:.24s}
+#menu a{font-size:56px}
 
 /* hero */
 .hero{position:relative;min-height:100svh;padding:130px 0 70px;display:flex;align-items:center;overflow:hidden}
@@ -126,8 +127,36 @@ h1 .l>span{display:inline-block}
 .card .pl{position:absolute;top:16px;right:16px;z-index:2;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:scale(.8);opacity:0;transition:all .5s var(--ease)}
 .card:hover .pl{opacity:1;transform:scale(1)}
 .card.big{grid-column:span 2;grid-row:span 2}
+#gridC{display:flex;flex-wrap:wrap;justify-content:center}
+#gridC .card{width:calc((100% - 66px)/4)}
+@media (max-width:980px){#gridC .card{width:calc((100% - 14px)/2)}}
 .card.hide{display:none}
 
+/* antes x depois */
+.ba{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:44px;border-radius:36px;background:#fff;padding:34px;box-shadow:0 16px 40px rgba(120,60,45,.08)}
+.baph{position:relative;width:min(300px,62vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#111}
+.baph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vD{clip-path:inset(0 0 0 0)}
+.balab{position:absolute;left:14px;top:14px;height:32px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.92);font:700 12px/32px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--salmon-ink);z-index:2}
+.batx h3{font-size:clamp(38px,4.4vw,62px);line-height:1;margin-top:14px}
+.tog{position:relative;display:inline-flex;margin-top:26px;padding:6px;border-radius:40px;background:var(--blush)}
+.tog button{position:relative;z-index:1;height:48px;width:130px;border-radius:30px;font:700 15px/1 var(--sans);transition:color .4s}
+.tog button.on{color:#fff}
+.tog i{position:absolute;top:6px;left:6px;width:130px;height:48px;border-radius:30px;background:var(--salmon-ink);transition:transform .55s var(--ease);transform:translateX(130px)}
+.tog.a i{transform:translateX(0)}
+#batxt{margin-top:20px;color:var(--muted);font-size:18px;min-height:5em;max-width:520px}
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.tl{position:relative;text-align:left;border-radius:28px;background:#fff;padding:28px 26px 26px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(120,60,45,.07);
+  border:1.5px solid transparent;transition:transform .6s var(--ease),border-color .4s,background .5s;overflow:hidden}
+.tl:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--rose)}
+.tl .ti{width:64px;height:64px;border-radius:20px;background:var(--blush);display:grid;place-items:center;transition:transform .6s var(--ease),background .4s}
+.tl .ti svg{width:32px;height:32px}
+.tl h3{font:400 40px/1 var(--serif);letter-spacing:-.015em;margin-top:auto;padding-top:34px}
+.tl small{display:block;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.tl .tx{display:block;margin-top:12px;font-size:16px;color:#F3E3DD;min-height:0}
+.tl .lv{display:flex;gap:5px;margin-top:16px}.tl .lv b{flex:1;height:5px;border-radius:3px;background:var(--line)}.tl .lv b.f{background:var(--salmon)}
+.tl.on{background:var(--ink);color:#fff}.tl.on small{color:var(--rose)}.tl.on .ti{background:var(--salmon);transform:rotate(-8deg) scale(1.06)}.tl.on .lv b{background:rgba(255,255,255,.15)}.tl.on .lv b.f{background:var(--salmon)}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(251,246,241,.94);backdrop-filter:blur(10px)}
 #lb.open{display:flex}
@@ -207,6 +236,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#curtain{display:none}}
 
 @media (max-width:980px){
+  .ba{grid-template-columns:1fr;gap:26px;padding:22px;justify-items:center}.batx{width:100%}
+  .tools{grid-template-columns:repeat(2,1fr);gap:12px}.tl{min-height:210px;padding:22px 20px}.tl h3{font-size:30px}.tl .ti{width:52px;height:52px}
   .links,.navcta{display:none}.burger{display:block}
   .hero{padding-top:110px}
   .hero .wrap{grid-template-columns:1fr}
@@ -238,12 +269,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav>
   <a href="#top" class="logo">Samuel <i>Farias</i></a>
-  <div class="links"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a></div>
+  <div class="links"><a href="#clientes">Clientes</a><a href="#autorais">Meus trabalhos</a><a href="#ferramentas">Ferramentas</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a></div>
   <a class="btn pri navcta wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
   <button class="burger" aria-label="Abrir menu"><i></i><i></i></button>
 </nav>
 <div id="menu">
-  <a href="#trabalhos"><i>Trabalhos</i></a><a href="#servicos">Serviços</a><a href="#processo"><i>Processo</i></a><a href="#sobre">Sobre</a><a href="#contato"><i>Contato</i></a>
+  <a href="#clientes"><i>Clientes</i></a><a href="#autorais">Meus trabalhos</a><a href="#ferramentas"><i>Ferramentas</i></a><a href="#servicos">Serviços</a><a href="#contato"><i>Contato</i></a>
 </div>
 
 <header class="hero" id="top">
@@ -256,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="rot hx">É transformar <span class="slot"><span>imagens em histórias.</span><span>ideias em experiências.</span><span>segundos em atenção.</span></span></div>
       <p class="lead hx">Oi, eu sou o Samuel, editor de vídeo e motion designer. Crio Reels com ritmo, kinetic typography e sound design para marcas e criadores que querem ser assistidos até o fim.</p>
       <div class="ctas hx">
-        <a class="btn pri" href="#trabalhos">Ver trabalhos <span class="ar">↓</span></a>
+        <a class="btn pri" href="#clientes">Ver trabalhos <span class="ar">↓</span></a>
         <a class="btn sec2 wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp <span class="ar">→</span></a>
       </div>
     </div>
@@ -282,17 +313,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
-<section class="sec" id="trabalhos" style="padding-top:20px">
+<section class="sec" id="clientes" style="padding-top:20px">
   <div class="wrap">
-    <span class="kicker rv">Trabalhos</span>
-    <h2 class="h2 rv">Vídeos que prendem até o <span class="it acc">último segundo.</span></h2>
-    <p class="lead rv">Toque em qualquer vídeo para assistir com som e ver o que foi feito em cada um.</p>
-    <div class="filters rv" role="tablist">
-      <button class="flt on" data-f="all">Todos <span></span></button>
-      <button class="flt" data-f="au">Autorais <span></span></button>
-      <button class="flt" data-f="cl">Clientes <span></span></button>
+    <span class="kicker rv">Edição para clientes</span>
+    <h2 class="h2 rv">Conteúdos que eu edito para <span class="it acc">criadores e marcas.</span></h2>
+    <p class="lead rv">Vídeos da criadora @lauranovaix e das marcas com quem ela trabalha: cortes, ritmo, legendas, cor e som. Toque em qualquer vídeo para assistir com som.</p>
+    <div class="ba rv">
+      <div class="baph"><video id="vA" src="assets/v/antes.mp4" poster="assets/v/antes.jpg" muted loop playsinline preload="none"></video><video id="vD" src="assets/v/depois.mp4" poster="assets/v/depois.jpg" muted loop playsinline preload="none"></video>
+        <span class="balab" id="balab">Depois</span></div>
+      <div class="batx">
+        <span class="kicker">Antes x depois</span>
+        <h3 class="serif">A mesma gravação, <span class="it acc">outro vídeo.</span></h3>
+        <div class="tog" role="tablist"><button data-s="A">Antes</button><button data-s="D" class="on">Depois</button><i></i></div>
+        <p id="batxt"></p>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="gridC"></div>
+  </div>
+</section>
+
+<section class="sec" id="autorais" style="padding-top:40px">
+  <div class="wrap">
+    <span class="kicker rv">Meus trabalhos</span>
+    <h2 class="h2 rv">Motion design <span class="it acc">autoral.</span></h2>
+    <p class="lead rv">Vídeos que eu criei do zero: roteiro, motion, tipografia e som, para mostrar o que a edição pode fazer.</p>
+    <div class="grid" id="gridA"></div>
+  </div>
+</section>
+
+<section class="sec" id="ferramentas" style="padding-top:40px">
+  <div class="wrap">
+    <span class="kicker rv">Ferramentas</span>
+    <h2 class="h2 rv">Os softwares com que <span class="it acc">eu trabalho.</span></h2>
+    <p class="lead rv">Toque em cada um para ver como eu uso no dia a dia.</p>
+    <div class="tools" id="tools"></div>
   </div>
 </section>
 
@@ -362,7 +416,7 @@ const WA = "https://wa.me/5519993247035?text=" + encodeURIComponent("Oi, Samuel!
 document.querySelectorAll(".wa").forEach((a) => (a.href = WA));
 
 const WORKS = [
-  { id: "showreel", t: "Não é só edição.", k: "au", cat: "Showreel", big: 1, d: "Meu showreel: os trabalhos rodando dentro de celulares 3D, tipografia editorial sincronizada com a voz, mosaico de cortes e sound design feito à mão.", g: ["motion 3D", "kinetic type", "sound design"] },
+  { id: "showreel", t: "Não é só edição.", k: "au", cat: "Showreel", d: "Meu showreel: os trabalhos rodando dentro de celulares 3D, tipografia editorial sincronizada com a voz, mosaico de cortes e sound design feito à mão.", g: ["motion 3D", "kinetic type", "sound design"] },
   { id: "cliente-instagram", t: "O cliente chega no seu Instagram", k: "au", cat: "Motion narrativo", d: "Cada frase da narração virou uma imagem: perfil vazio carimbado, contagem regressiva, comparação lado a lado e a virada para um perfil que vende. Ilustrações próprias.", g: ["storytelling", "ilustração", "legendas"] },
   { id: "arquitetura-retencao", t: "A arquitetura da retenção", k: "au", cat: "Motion explicativo", d: "Um vídeo sobre retenção construído com presets de motion: celular que reage à fala, módulos 3D, gráficos e transições que explicam o conceito.", g: ["motion", "presets", "explicativo"] },
   { id: "segundo-3", t: "O segundo 3", k: "au", cat: "Gancho", d: "Um gancho impossível de pular: a agulha atravessa o balão sem estourar. Feito para mostrar a força dos primeiros segundos.", g: ["gancho", "3D", "retenção"] },
@@ -375,34 +429,50 @@ const WORKS = [
   { id: "conteudo-falado", t: "Conteúdo falado", k: "cl", cat: "Cliente · creator", d: "Fala natural com cortes invisíveis, legendas e ritmo de conversa: o tipo de vídeo que parece simples porque foi bem editado.", g: ["talking head", "cortes", "legendas"] },
 ];
 const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#D9573F"/></svg>';
-const grid = document.getElementById("grid");
-grid.innerHTML = WORKS.map((w) => `<article class="card${w.big ? " big" : ""}" data-k="${w.k}" data-open="${w.id}" tabindex="0">
+function renderGrid(el, list) {
+  el.innerHTML = list.map((w) => `<article class="card${w.big ? " big" : ""}" data-k="${w.k}" data-open="${w.id}" tabindex="0">
   <img src="assets/v/${w.id}.jpg" alt="${w.t}" loading="lazy"><video data-src="assets/v/${w.id}-p.mp4" muted loop playsinline preload="none"></video>
   <div class="sh"></div><div class="pl">${PLAY}</div>
-  <div class="meta"><span class="tag ${w.k === "au" ? "au" : ""}">${w.k === "au" ? "Autoral" : "Cliente"}</span><h3>${w.t}</h3></div></article>`).join("");
-const cnt = { all: WORKS.length, au: WORKS.filter((w) => w.k === "au").length, cl: WORKS.filter((w) => w.k === "cl").length };
-document.querySelectorAll(".flt").forEach((b) => (b.querySelector("span").textContent = cnt[b.dataset.f]));
-
+  <div class="meta"><span class="tag ${w.k === "au" ? "au" : ""}">${w.k === "au" ? "Autoral" : w.cat.replace("Cliente · ", "")}</span><h3>${w.t}</h3></div></article>`).join("");
+}
+renderGrid(document.getElementById("gridC"), WORKS.filter((w) => w.k === "cl"));
+renderGrid(document.getElementById("gridA"), WORKS.filter((w) => w.k === "au"));
 // previews play only when visible
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target.querySelector("video"); if (!v) return;
-  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); v.style.opacity = 1; } else v.pause();
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
 }), { threshold: .35 });
 document.querySelectorAll(".card").forEach((c) => io.observe(c));
 
-// filters
-document.querySelectorAll(".flt").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".flt").forEach((x) => x.classList.toggle("on", x === b));
-  const f = b.dataset.f, cards = [...grid.children];
-  gsap.to(cards, { opacity: 0, scale: .94, duration: .22, ease: "power2.in", onComplete: () => {
-    cards.forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.k !== f));
-    cards.forEach((c) => c.classList.toggle("big", f === "all" && c.dataset.open === "showreel"));
-    const vis = cards.filter((c) => !c.classList.contains("hide"));
-    gsap.fromTo(vis, { opacity: 0, y: 40, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .6, stagger: .05, ease: "expo.out" });
-    ScrollTrigger.refresh();
-  } });
-}));
+// antes x depois
+const BA = { A: "Gravação original: pausas, respirações, sem legenda, imagem lavada e áudio com eco.", D: "Editado: cortes secos sem perder fala, lettering com estrelas, legendas do início ao fim, cor e nitidez tratadas e áudio limpo." };
+const vA = document.getElementById("vA"), vD = document.getElementById("vD"), tog = document.querySelector(".tog");
+function setBA(k, first) {
+  tog.classList.toggle("a", k === "A"); tog.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.s === k));
+  document.getElementById("balab").textContent = k === "A" ? "Antes" : "Depois";
+  gsap.to(vD, { clipPath: k === "A" ? "inset(0 0 0 100%)" : "inset(0 0 0 0%)", duration: first ? 0 : .7, ease: "expo.inOut" });
+  if (!first) typeInto(document.getElementById("batxt"), BA[k], 14); else document.getElementById("batxt").textContent = BA[k];
+}
+tog.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setBA(b.dataset.s)));
+new IntersectionObserver((es) => es.forEach((e) => { [vA, vD].forEach((v) => e.isIntersecting ? (v.preload = "auto", v.play().catch(() => {})) : v.pause()); }), { threshold: .3 }).observe(document.querySelector(".baph"));
+setBA("D", true);
 
+// ferramentas
+const TOOLS = [
+  ["Premiere Pro", "Edição profissional", "Montagem dos projetos mais completos: cortes precisos, correção de cor, mixagem de áudio e exportação em alta.", 5, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M8 6v4M13 6v4M18 6v4"/>'],
+  ["CapCut", "Reels do dia a dia", "Agilidade para Reels: legendas revisadas palavra por palavra, efeitos, transições e ajustes rápidos direto no formato vertical.", 5, '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z"/>'],
+  ["Photoshop", "Imagem e capas", "Capas que conversam com o grid, tratamento de imagem, recortes e elementos gráficos que entram nos vídeos.", 4, '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/>'],
+  ["Canva", "Artes e identidade", "Artes para o feed, apresentações e materiais de identidade visual com agilidade para marcas e criadores.", 4, '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="15.5" cy="13.5" r="1.3"/><path d="M8 15c1.5 1.5 4 1.8 5.5.5"/>'],
+];
+document.getElementById("tools").innerHTML = TOOLS.map(([t, s2, d, lv, ic], i) => `<button class="tl rv" data-i="${i}" aria-expanded="false">
+  <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#D9573F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>
+  <h3>${t}</h3><small>${s2}</small><span class="lv">${[0, 1, 2, 3, 4].map((k) => `<b class="${k < lv ? "f" : ""}"></b>`).join("")}</span><span class="tx"></span></button>`).join("");
+document.querySelectorAll(".tl").forEach((b) => b.addEventListener("click", () => {
+  const on = !b.classList.contains("on");
+  document.querySelectorAll(".tl").forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-expanded", "false"); clearTimeout(x.querySelector(".tx")._tw); x.querySelector(".tx").textContent = ""; });
+  if (on) { b.classList.add("on"); b.setAttribute("aria-expanded", "true"); typeInto(b.querySelector(".tx"), TOOLS[b.dataset.i][2], 13);
+    gsap.fromTo(b.querySelectorAll(".lv b.f"), { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: .5, stagger: .06, ease: "expo.out" }); }
+}));
 // typewriter
 function typeInto(el, text, speed = 16) {
   clearTimeout(el._tw); el.textContent = ""; let i = 0;
@@ -478,7 +548,7 @@ document.querySelector(".burger").addEventListener("click", () => document.body.
 document.querySelectorAll("#menu a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu")));
 
 // marquee
-const MQ = ["Edição de Reels", "Motion design", "Kinetic typography", "Sound design", "Legendas animadas", "Portfólio animado", "Storytelling"];
+const MQ = ["Edição de Reels", "Motion design", "Kinetic typography", "Sound design", "Premiere Pro", "CapCut", "Photoshop", "Canva"];
 document.getElementById("mq").innerHTML = [...MQ, ...MQ, ...MQ].map((t) => `<span>${t}</span><span>✦</span>`).join("");
 
 // manifesto words
