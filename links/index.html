@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel Farias — links</title>
+<meta name="description" content="Edição de vídeo e motion design. Portfólio, showreel e contato.">
+<meta name="theme-color" content="#07070A">
+<meta property="og:title" content="Samuel Farias — Não é só edição.">
+<meta property="og:image" content="https://samuelfariasfilm.github.io/site-samuel/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:swap;src:url(../assets/fonts/unbounded-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;background:#07070A;color:#F5F5F7;font-family:"Inter Tight",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:44px 20px 110px;overflow-x:hidden}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:-1}
+.av{width:150px;height:150px;animation:pop .8s cubic-bezier(.34,1.56,.64,1) both}
+h1{font:900 30px/1 "Unbounded",sans-serif;letter-spacing:-.05em;margin-top:16px}
+.tg{margin-top:10px;color:#A1A1AD;font-size:16px;text-align:center}
+.tg b{font-weight:800;background:linear-gradient(90deg,#FF2D55,#FF8A00,#FFE600,#2BFF6E,#00E5FF,#3D5AFE,#C14DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.list{width:100%;max-width:460px;display:grid;gap:12px;margin-top:30px}
+.l{position:relative;display:flex;align-items:center;gap:14px;height:64px;padding:0 20px 0 10px;border-radius:22px;background:#121218;border:1.5px solid #2A2A34;color:#fff;text-decoration:none;font:700 17px/1 "Inter Tight",sans-serif;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s,color .3s,border-color .3s;animation:up .7s cubic-bezier(.22,1,.36,1) both}
+.l i{width:44px;height:44px;border-radius:14px;background:var(--c);display:grid;place-items:center;flex:none}
+.l i svg{width:22px;height:22px}
+.l em{margin-left:auto;font-style:normal;opacity:.6;transition:transform .4s}
+.l:hover,.l:active{background:var(--c);color:#000;border-color:var(--c);transform:translateY(-3px) rotate(-.6deg)}
+.l:hover i,.l:active i{background:#000}.l:hover i svg *,.l:active i svg *{stroke:var(--c);fill:var(--c)}
+.l:hover em{transform:translateX(4px);opacity:1}
+.l:nth-child(2){animation-delay:.06s}.l:nth-child(3){animation-delay:.12s}.l:nth-child(4){animation-delay:.18s}.l:nth-child(5){animation-delay:.24s}.l:nth-child(6){animation-delay:.3s}
+.bars{position:fixed;left:0;right:0;bottom:0;height:12px;display:flex}.bars b{flex:1}
+.walker{position:fixed;bottom:12px;left:0;width:60px;height:74px;image-rendering:pixelated;background:url(../assets/px/andando-1.png) 0 0/100% 100%;animation:walk 9s linear infinite}
+.walker.b{background-image:url(../assets/px/andando-2.png)}
+@keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.av,.l{animation:none}.walker{display:none}}
+</style>
+</head>
+<body>
+<div class="glow" style="left:-30vw;top:-20vw;width:80vw;height:80vw;background:rgba(193,77,255,.25)"></div>
+<div class="glow" style="right:-30vw;bottom:0;width:80vw;height:80vw;background:rgba(0,229,255,.15)"></div>
+<img class="av" src="../assets/samuel-cartoon.webp" alt="Cartoon do Samuel Farias">
+<h1>Samuel Farias</h1>
+<p class="tg">Edição de vídeo &amp; motion design. <b>Não é só edição.</b></p>
+<nav class="list">
+  <a class="l" style="--c:#FFE600" href="../#showreel"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#000"/></svg></i>Assistir meu showreel<em>→</em></a>
+  <a class="l" style="--c:#00E5FF" href="../#clientes"><i><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg></i>Antes x depois e clientes<em>→</em></a>
+  <a class="l" style="--c:#2BFF6E" href="../#autorais"><i><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.8l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="#000"/></svg></i>Meus trabalhos autorais<em>→</em></a>
+  <a class="l" style="--c:#FF2BD6" href="../#servicos"><i><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9 15 19 4M15 15 5 4"/></svg></i>Serviços e como funciona<em>→</em></a>
+  <a class="l" style="--c:#2BFF6E" href="https://wa.me/5519993247035?text=Oi%2C%20Samuel!%20Vim%20pelo%20seu%20link%20da%20bio." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M20.5 11.6c0 4.4-3.8 8-8.5 8-1.3 0-2.6-.3-3.7-.8L3.5 20l1.3-4c-.8-1.3-1.3-2.8-1.3-4.4 0-4.4 3.8-8 8.5-8s8.5 3.6 8.5 8z" fill="#000"/></svg></i>Chamar no WhatsApp<em>→</em></a>
+  <a class="l" style="--c:#7C8CFF" href="mailto:samuelqueirozfr@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></i>Mandar um e-mail<em>→</em></a>
+</nav>
+<div class="walker" id="wk"></div>
+<div class="bars"><b style="background:#fff"></b><b style="background:#FFE600"></b><b style="background:#00E5FF"></b><b style="background:#2BFF6E"></b><b style="background:#FF2BD6"></b><b style="background:#FF2D2D"></b><b style="background:#3D5AFE"></b></div>
+<script>
+const wk = document.getElementById("wk"); let st = 0; setInterval(() => wk.classList.toggle("b", st++ % 2), 110);
+</script>
+</body>
+</html>

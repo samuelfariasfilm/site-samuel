@@ -8,7 +8,15 @@
 <meta name="theme-color" content="#07070A">
 <meta property="og:title" content="Samuel Farias — Não é só edição.">
 <meta property="og:description" content="Edição de vídeo e motion design para Reels que prendem até o último segundo.">
-<meta property="og:image" content="assets/v/showreel.jpg">
+<meta property="og:image" content="https://samuelfariasfilm.github.io/site-samuel/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://samuelfariasfilm.github.io/site-samuel/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://samuelfariasfilm.github.io/site-samuel/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/samuel-cartoon.webp" as="image">
 <link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -263,6 +271,16 @@ h1 .l>span{display:inline-block}
 footer{padding:40px 0 50px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+/* briefing */
+.brief{margin-top:30px;display:grid;gap:22px;max-width:760px;position:relative}
+.bq b{display:block;font:700 15px/1 var(--sans);margin-bottom:12px}
+.bo{display:flex;flex-wrap:wrap;gap:8px}
+.bo button{height:44px;padding:0 18px;border-radius:24px;border:1.5px solid var(--line);background:var(--paper2);font:600 15px/1 var(--sans);color:#fff;transition:all .3s var(--ease)}
+.bo button:hover{border-color:#fff}
+.bo button.on{background:var(--cc,#FFE600);border-color:var(--cc,#FFE600);color:#000;transform:translateY(-2px)}
+#bnome{width:100%;max-width:420px;height:52px;padding:0 20px;border-radius:26px;border:1.5px solid var(--line);background:var(--paper2);color:#fff;font:500 16px/1 var(--sans);outline:none}
+#bnome:focus{border-color:var(--c5)}
+.bprev{color:var(--muted);font-size:15px;min-height:1.4em;max-width:640px}
 /* cursor */
 #cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;pointer-events:none;z-index:450;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s}
 #cur span{font:800 11px/1 var(--sans);color:#000;opacity:0;letter-spacing:.06em;transition:opacity .2s}
@@ -444,7 +462,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <span class="kicker">Contato</span>
     <h2 class="h2">Vamos criar o seu <span class="it">próximo vídeo?</span></h2>
     <p class="lead">Me chama no WhatsApp e conta a sua ideia. Eu respondo com uma proposta pensada para o seu perfil.</p>
-    <div class="ctas"><a class="btn pri wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp <span class="ar">→</span></a></div>
+    <div class="brief" id="brief">
+      <div class="bq"><b>1. Que vídeo você precisa?</b><div class="bo" data-q="tipo"><button>Reels de creator</button><button>Anúncio</button><button>Motion design</button><button>Portfólio animado</button><button>Ainda não sei</button></div></div>
+      <div class="bq"><b>2. Quantos?</b><div class="bo" data-q="qtd"><button>1 vídeo</button><button>2 a 4 por mês</button><button>5 ou mais por mês</button></div></div>
+      <div class="bq"><b>3. Para quando?</b><div class="bo" data-q="quando"><button>Esta semana</button><button>Este mês</button><button>Sem pressa</button></div></div>
+      <div class="bq"><b>Seu nome</b><input id="bnome" type="text" placeholder="Como posso te chamar?" autocomplete="name"></div>
+      <p class="bprev" id="bprev"></p>
+      <div class="ctas" style="margin-top:6px"><a class="btn pri" id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp <span class="ar">→</span></a></div>
+    </div>
     <div class="copies">
       <button class="cp" data-copy="(19) 99324-7035">(19) 99324-7035 <em>Copiar</em></button>
       <button class="cp" data-copy="samuelqueirozfr@gmail.com">samuelqueirozfr@gmail.com <em>Copiar</em></button>
@@ -601,6 +626,20 @@ document.querySelectorAll(".st").forEach((s) => s.addEventListener("click", () =
 // marcas (logo oficial se existir em assets/logos, senão o nome)
 const BRANDS = [["Dove", "dove"], ["OMO", "omo"], ["Eudora", "eudora"], ["Gallo", "gallo"]];
 document.getElementById("brands").innerHTML = BRANDS.map(([n, f]) => `<span class="brand">${LOGOS[f] ? `<img src="assets/logos/${LOGOS[f]}" alt="${n}">` : n}</span>`).join("");
+// briefing rápido -> mensagem pronta no WhatsApp
+const BRIEF = { tipo: "", qtd: "", quando: "" }, BC = { tipo: "#FFE600", qtd: "#00E5FF", quando: "#FF2BD6" };
+function briefMsg() {
+  const n = document.getElementById("bnome").value.trim();
+  let m = "Oi, Samuel! Vi seu portfólio" + (n ? `, aqui é ${n}` : "") + ".";
+  if (BRIEF.tipo) m += ` Preciso de: ${BRIEF.tipo}.`; if (BRIEF.qtd) m += ` Quantidade: ${BRIEF.qtd}.`; if (BRIEF.quando) m += ` Para: ${BRIEF.quando.toLowerCase()}.`;
+  return m;
+}
+function briefUpd() { const m = briefMsg(); document.getElementById("bsend").href = "https://wa.me/5519993247035?text=" + encodeURIComponent(m); document.getElementById("bprev").textContent = "“" + m + "”"; }
+document.querySelectorAll(".bo").forEach((g) => { g.style.setProperty("--cc", BC[g.dataset.q]);
+  g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); BRIEF[g.dataset.q] = b.textContent; briefUpd();
+    gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .5, ease: "back.out(2)" }); })); });
+document.getElementById("bnome").addEventListener("input", briefUpd); briefUpd();
 // copy buttons
 document.querySelectorAll(".cp").forEach((b) => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { const t = document.createElement("textarea"); t.value = b.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
@@ -666,6 +705,8 @@ gsap.utils.toArray(".rv").forEach((el) => gsap.to(el, { opacity: 1, y: 0, durati
 ScrollTrigger.batch(".card", { start: "top 90%", onEnter: (b) => gsap.fromTo(b, { y: 70, opacity: 0, rotate: 2 }, { y: 0, opacity: 1, rotate: 0, duration: 1, stagger: .08, ease: "expo.out", overwrite: true }) });
 gsap.set(".card", { opacity: 0 });
 
+if (location.hash === "#showreel") setTimeout(() => openWork("showreel"), reduce ? 100 : 2300);
+addEventListener("hashchange", () => { if (location.hash === "#showreel") openWork("showreel"); });
 // process autostart when visible
 ScrollTrigger.create({ trigger: "#steps", start: "top 75%", once: true, onEnter: () => setStep(0) });
 
@@ -708,7 +749,7 @@ function pxFrom(target) {
 document.addEventListener("click", (e) => {
   const v = e.target.closest("[data-open]");
   if (v) { setTimeout(() => pxFrom(document.querySelector("#lb .ph")), 420); return; }
-  const t = e.target.closest(".btn, .sv, .app, .st, .tog button, .cp, .chip");
+  const t = e.target.closest(".btn, .sv, .app, .st, .tog button, .cp, .chip, .bo button");
   if (t) setTimeout(() => pxFrom(t.closest(".tog") || t), 60);
 });
 // momentos pontuais: corrida depois da abertura e espiadas ao chegar em seções
