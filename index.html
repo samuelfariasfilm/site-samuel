@@ -156,19 +156,61 @@ h1 .l>span{display:inline-block}
 .tog.a i{transform:translateX(0);background:#fff}
 #batxt{margin-top:20px;color:var(--muted);font-size:18px;min-height:5em;max-width:520px}
 
-/* ferramentas */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
-.tl{position:relative;text-align:left;border-radius:28px;background:var(--paper);border:1.5px solid var(--line);padding:26px 24px 24px;min-height:270px;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s,background .5s,color .4s;overflow:hidden}
-.tl:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--cc)}
-.tl .ti{position:relative;width:72px;height:72px;border-radius:20px;background:#fff;display:grid;place-items:center;overflow:hidden;transition:transform .6s var(--ease)}
-.tl .ti img{width:100%;height:100%;object-fit:contain;background:#fff}
-.tl .ti svg{width:34px;height:34px}
-.tl h3{font:800 24px/1.05 var(--disp);letter-spacing:-.04em;margin-top:auto;padding-top:30px}
-.tl small{display:block;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.tl .tx{display:block;margin-top:12px;font-size:16px;min-height:0}
-.tl .lv{display:flex;gap:5px;margin-top:16px}.tl .lv b{flex:1;height:6px;border-radius:3px;background:var(--line)}.tl .lv b.f{background:var(--cc)}
-.tl.on{background:var(--cc);color:#000;border-color:var(--cc)}.tl.on small{color:rgba(0,0,0,.6)}.tl.on .ti{transform:rotate(-8deg) scale(1.06)}.tl.on .lv b{background:rgba(0,0,0,.15)}.tl.on .lv b.f{background:#000}
-
+/* ferramentas: desktop + dock */
+.desk{margin-top:46px;border-radius:36px;background:#0E0E13;border:1.5px solid var(--line);overflow:hidden;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.desk::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0%,var(--dc,#C14DFF),transparent 70%);opacity:.22;transition:background .6s}
+.dbar{position:relative;display:flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-bottom:1px solid var(--line)}
+.dbar i{width:13px;height:13px;border-radius:50%;background:#FF5F57}.dbar i:nth-child(2){background:#FEBC2E}.dbar i:nth-child(3){background:#28C840}
+.dbar span{margin-left:14px;font:600 14px/1 var(--sans);color:var(--muted)}
+.dwin{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:44px 48px 30px;min-height:420px}
+.dinfo small{display:inline-block;height:30px;padding:0 14px;border-radius:16px;background:var(--dc);color:#000;font:800 12px/30px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.dinfo h3{font:900 clamp(36px,4.6vw,64px)/1 var(--disp);letter-spacing:-.05em;margin-top:18px}
+.dinfo p{margin-top:16px;color:var(--muted);font-size:18px;min-height:5.2em;max-width:460px}
+.duse{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.duse span{height:34px;padding:0 14px;border-radius:18px;border:1.5px solid var(--dc);font:700 13px/31px var(--sans)}
+.ddemo{position:relative;height:340px}
+.demo{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden}
+.demo.on{opacity:1;visibility:visible}
+/* demo premiere: timeline */
+.tlx{position:relative;width:100%;height:190px;border-radius:22px;background:#15151C;border:1px solid var(--line)}
+.tlx b{position:absolute;left:calc(4% + var(--x,0%));top:calc(22px + var(--r,0) * 54px);width:var(--w);height:40px;border-radius:10px;background:var(--c);animation:cl 3.2s var(--ease) infinite}
+.tlx i{position:absolute;top:10px;bottom:10px;left:6%;width:4px;border-radius:2px;background:#fff;animation:ph 3.2s linear infinite}
+@keyframes ph{from{left:6%}to{left:94%}}
+@keyframes cl{0%{transform:translateX(30px);opacity:0}15%,85%{transform:none;opacity:1}100%{opacity:0}}
+.demo[data-d="0"]{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.wv{position:relative;width:100%;height:90px;display:flex;align-items:center;gap:5px}
+.wv s{flex:1;height:30%;transform-origin:50% 50%;border-radius:4px;background:linear-gradient(#00E5FF,#C14DFF);animation:wv 1s ease-in-out infinite alternate}
+.wv s:nth-child(3n){animation-delay:-.3s}.wv s:nth-child(4n){animation-delay:-.6s;height:60%}.wv s:nth-child(5n){animation-delay:-.15s;height:80%}
+@keyframes wv{to{transform:scaleY(2.2)}}
+/* demo capcut: celular com legenda */
+.mph{width:200px;height:330px;border-radius:30px;border:7px solid #2A2A33;background:linear-gradient(160deg,#1B1B24,#0B0B10);position:relative;overflow:hidden}
+.mph::before{content:"";position:absolute;left:50%;top:10px;width:56px;height:14px;margin-left:-28px;border-radius:8px;background:#000}
+.mcap{position:absolute;left:10px;right:10px;bottom:70px;text-align:center}
+.mcap span{display:inline-block;margin:2px;padding:4px 8px;border-radius:8px;font:900 13px/1 var(--disp);letter-spacing:-.03em;background:#fff;color:#000;opacity:0;animation:cap 3.2s infinite}
+.mcap span:nth-child(2){animation-delay:.4s;background:#FFE600}.mcap span:nth-child(3){animation-delay:.8s}.mcap span:nth-child(4){animation-delay:1.2s;background:#FF2BD6}
+@keyframes cap{0%{opacity:0;transform:scale(1.8)}8%,70%{opacity:1;transform:scale(1)}80%,100%{opacity:0}}
+/* demo photoshop: camadas */
+.lay{position:relative;width:260px;height:260px}
+.lay b{position:absolute;inset:30px;border-radius:24px;background:var(--c);opacity:.9;animation:lay 3.2s var(--ease) infinite;animation-delay:calc(var(--k) * .12s)}
+@keyframes lay{0%,100%{transform:none}40%,70%{transform:translate(calc(var(--k) * 26px - 26px),calc(var(--k) * -26px + 26px)) rotate(calc(var(--k) * 6deg - 6deg))}}
+.ants{position:absolute;inset:-6px;border-radius:30px;border:3px dashed #fff;animation:ants 6s linear infinite}
+@keyframes ants{to{transform:rotate(4deg) scale(1.05)}}
+/* demo canva: templates */
+.tpl{display:grid;grid-template-columns:repeat(3,92px);gap:14px}
+.tpl b{height:120px;border-radius:18px;background:var(--c);animation:tp 3.2s var(--ease) infinite}
+.tpl b:nth-child(2){animation-delay:.15s}.tpl b:nth-child(3){animation-delay:.3s}.tpl b:nth-child(4){animation-delay:.45s}.tpl b:nth-child(5){animation-delay:.6s}.tpl b:nth-child(6){animation-delay:.75s}
+@keyframes tp{0%,100%{transform:none;border-radius:18px}50%{transform:translateY(-14px) rotate(-4deg);border-radius:50%}}
+/* dock */
+.dock{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:0 auto 26px;padding:14px 20px;width:max-content;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .35s var(--ease)}
+.app .ico{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:var(--g);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 14px 30px rgba(0,0,0,.45);transition:transform .45s var(--ease)}
+.app .ico svg{width:42px;height:42px}
+.app .ico img{width:100%;height:100%;border-radius:24px;object-fit:cover}
+.app em{font:700 12px/1 var(--sans);font-style:normal;color:var(--muted);white-space:nowrap}
+.app::after{content:"";position:absolute;bottom:-9px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s}
+.app.on::after{opacity:1}.app.on em{color:#fff}
+.app:hover .ico{transform:translateY(-14px) scale(1.18)}
+.app.on .ico{transform:translateY(-8px) scale(1.08)}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
 .sv{position:relative;text-align:left;border-radius:28px;background:var(--paper);border:1.5px solid var(--line);padding:30px 28px;min-height:240px;transition:border-color .4s,transform .6s var(--ease),background .5s,color .4s;display:flex;flex-direction:column;overflow:hidden}
@@ -242,7 +284,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .panel{grid-template-columns:1fr;padding:28px}.panel .big{font-size:72px}
   .about{grid-template-columns:1fr;gap:30px}
   .ba{grid-template-columns:1fr;gap:26px;padding:22px;justify-items:center}.batx{width:100%}
-  .tools{grid-template-columns:repeat(2,1fr);gap:12px}.tl{min-height:230px;padding:20px 18px}.tl h3{font-size:18px}.tl .ti{width:58px;height:58px}
+  .dwin{grid-template-columns:1fr;padding:28px 22px 18px;gap:20px}.ddemo{height:300px;order:-1}.dinfo p{min-height:6.4em}
+  .dock{gap:10px;padding:12px 14px}.app .ico{width:62px;height:62px;border-radius:18px}.app .ico svg{width:30px;height:30px}.app em{font-size:10px}
   #lb .box{grid-template-columns:1fr;gap:20px;justify-items:center;overflow:auto;max-height:100%}#lb .ph{width:min(300px,72vw)}#lb .desc{min-height:0}
 }
 @media (max-width:520px){
@@ -335,8 +378,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <span class="kicker rv">Ferramentas</span>
     <h2 class="h2 rv">Os softwares com que <span class="it acc">eu trabalho.</span></h2>
-    <p class="lead rv">Toque em cada um para ver como eu uso no dia a dia.</p>
-    <div class="tools" id="tools"></div>
+    <p class="lead rv">Toque em um aplicativo da dock para abrir e ver como eu uso cada um.</p>
+    <div class="desk rv" id="desk">
+      <div class="dbar"><i></i><i></i><i></i><span>estúdio do samuel</span></div>
+      <div class="dwin" id="dwin">
+        <div class="dinfo"><small id="drole"></small><h3 id="dname"></h3><p id="dtx"></p><div class="duse" id="duse"></div></div>
+        <div class="ddemo" id="ddemo">
+          <div class="demo" data-d="0"><div class="tlx"><b style="--w:34%;--c:#FF2BD6"></b><b style="--w:22%;--c:#FFE600;--x:38%"></b><b style="--w:30%;--c:#00E5FF;--x:64%"></b><b style="--w:44%;--c:#2BFF6E;--r:1"></b><b style="--w:40%;--c:#FF8A00;--x:50%;--r:1"></b><b style="--w:28%;--c:#7C8CFF;--r:2"></b><b style="--w:50%;--c:#C14DFF;--x:34%;--r:2"></b><i></i></div><div class="wv"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+          <div class="demo" data-d="1"><div class="mph"><div class="mcap"><span>cada</span><span>corte</span><span>tem</span><span>intenção</span></div></div></div>
+          <div class="demo" data-d="2"><div class="lay"><b style="--c:#3D5AFE;--k:0"></b><b style="--c:#00E5FF;--k:1"></b><b style="--c:#FF2BD6;--k:2"></b><div class="ants"></div></div></div>
+          <div class="demo" data-d="3"><div class="tpl"><b style="--c:#FFE600"></b><b style="--c:#FF2BD6"></b><b style="--c:#2BFF6E"></b><b style="--c:#00E5FF"></b><b style="--c:#FF8A00"></b><b style="--c:#C14DFF"></b></div></div>
+        </div>
+      </div>
+      <div class="dock" id="dock"></div>
+    </div>
   </div>
 </section>
 
@@ -449,25 +504,29 @@ tog.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => 
 new IntersectionObserver((es) => es.forEach((e) => { [vA, vD].forEach((v) => e.isIntersecting ? (v.preload = "auto", v.play().catch(() => {})) : v.pause()); }), { threshold: .3 }).observe(document.querySelector(".baph"));
 setBA("D", true);
 
-// ferramentas
-// Logos: coloque o arquivo em assets/logos/ e acrescente o nome aqui (ex.: premiere: "premiere.png")
-const LOGOS = {};
-const TOOLC = ["#C14DFF", "#00E5FF", "#2BB8FF", "#2BFF6E"], TOOLSLUG = ["premiere", "capcut", "photoshop", "canva"];
+// ferramentas: dock + janela
 const TOOLS = [
-  ["Premiere Pro", "Edição profissional", "Montagem dos projetos mais completos: cortes precisos, correção de cor, mixagem de áudio e exportação em alta.", 5, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M8 6v4M13 6v4M18 6v4"/>'],
-  ["CapCut", "Reels do dia a dia", "Agilidade para Reels: legendas revisadas palavra por palavra, efeitos, transições e ajustes rápidos direto no formato vertical.", 5, '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z"/>'],
-  ["Photoshop", "Imagem e capas", "Capas que conversam com o grid, tratamento de imagem, recortes e elementos gráficos que entram nos vídeos.", 4, '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/>'],
-  ["Canva", "Artes e identidade", "Artes para o feed, apresentações e materiais de identidade visual com agilidade para marcas e criadores.", 4, '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="15.5" cy="13.5" r="1.3"/><path d="M8 15c1.5 1.5 4 1.8 5.5.5"/>'],
+  { n: "Premiere Pro", r: "Edição profissional", c: "#C14DFF", g: "linear-gradient(145deg,#2A1650,#7A3BE0)", slug: "premiere", d: "Onde nascem os projetos mais completos: montagem, cortes precisos, correção de cor, mixagem de áudio e exportação em alta qualidade.", u: ["montagem", "cor", "áudio"], ic: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M8 6v4M13 6v4M18 6v4"/>' },
+  { n: "CapCut", r: "Reels do dia a dia", c: "#00E5FF", g: "linear-gradient(145deg,#0E0E12,#2B2B33)", slug: "capcut", d: "Agilidade para o vertical: legendas revisadas palavra por palavra, efeitos, transições e ajustes rápidos para postar no mesmo dia.", u: ["legendas", "efeitos", "vertical"], ic: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z"/>' },
+  { n: "Photoshop", r: "Imagem e capas", c: "#2BB8FF", g: "linear-gradient(145deg,#06213F,#1E6FD9)", slug: "photoshop", d: "Capas que conversam com o grid, tratamento de imagem, recortes e elementos gráficos que entram nos vídeos.", u: ["capas", "recortes", "tratamento"], ic: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>' },
+  { n: "Canva", r: "Artes e identidade", c: "#2BFF6E", g: "linear-gradient(145deg,#00B8D9,#7D2AE8)", slug: "canva", d: "Artes para o feed, apresentações e materiais de identidade visual com agilidade para marcas e criadores.", u: ["feed", "apresentações", "identidade"], ic: '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="15.5" cy="13.5" r="1.3"/><path d="M8 15c1.5 1.5 4 1.8 5.5.5"/>' },
 ];
-document.getElementById("tools").innerHTML = TOOLS.map(([t, s2, d, lv, ic], i) => `<button class="tl rv" style="--cc:${TOOLC[i]}" data-i="${i}" aria-expanded="false">
-  <span class="ti">${LOGOS[TOOLSLUG[i]] ? `<img src="assets/logos/${LOGOS[TOOLSLUG[i]]}" alt="${t}" style="position:relative;z-index:1">` : ""}<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="position:absolute">${ic}</svg></span>
-  <h3>${t}</h3><small>${s2}</small><span class="lv">${[0, 1, 2, 3, 4].map((k) => `<b class="${k < lv ? "f" : ""}"></b>`).join("")}</span><span class="tx"></span></button>`).join("");
-document.querySelectorAll(".tl").forEach((b) => b.addEventListener("click", () => {
-  const on = !b.classList.contains("on");
-  document.querySelectorAll(".tl").forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-expanded", "false"); clearTimeout(x.querySelector(".tx")._tw); x.querySelector(".tx").textContent = ""; });
-  if (on) { b.classList.add("on"); b.setAttribute("aria-expanded", "true"); typeInto(b.querySelector(".tx"), TOOLS[b.dataset.i][2], 13);
-    gsap.fromTo(b.querySelectorAll(".lv b.f"), { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: .5, stagger: .06, ease: "expo.out" }); }
-}));
+// Logos oficiais: coloque o arquivo em assets/logos/ e registre aqui (ex.: premiere: "premiere.png")
+const LOGOS = {};
+document.getElementById("dock").innerHTML = TOOLS.map((t, i) => `<button class="app" data-i="${i}" aria-label="${t.n}"><span class="ico" style="--g:${t.g}">${LOGOS[t.slug] ? `<img src="assets/logos/${LOGOS[t.slug]}" alt="${t.n}">` : `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t.ic}</svg>`}</span><em>${t.n}</em></button>`).join("");
+function openTool(i, quiet) {
+  const t = TOOLS[i], desk = document.getElementById("desk");
+  desk.style.setProperty("--dc", t.c);
+  document.querySelectorAll(".app").forEach((a, k) => a.classList.toggle("on", k === i));
+  document.querySelectorAll(".demo").forEach((d) => d.classList.toggle("on", +d.dataset.d === i));
+  document.getElementById("drole").textContent = t.r; document.getElementById("dname").textContent = t.n;
+  document.getElementById("duse").innerHTML = t.u.map((u) => `<span>${u}</span>`).join("");
+  if (quiet) document.getElementById("dtx").textContent = t.d; else typeInto(document.getElementById("dtx"), t.d, 12);
+  if (!quiet) { gsap.fromTo("#dname, #drole, #duse span", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .04, ease: "expo.out" });
+    gsap.fromTo(".demo.on", { scale: .85, opacity: 0, rotate: -3 }, { scale: 1, opacity: 1, rotate: 0, duration: .7, ease: "back.out(1.5)" }); }
+}
+document.querySelectorAll(".app").forEach((a) => a.addEventListener("click", () => openTool(+a.dataset.i)));
+openTool(0, true);
 // typewriter
 function typeInto(el, text, speed = 16) {
   clearTimeout(el._tw); el.textContent = ""; let i = 0;
@@ -546,7 +605,7 @@ document.querySelector(".burger").addEventListener("click", () => document.body.
 document.querySelectorAll("#menu a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu")));
 
 // marquee
-const MQ = ["Edição de Reels", "Motion design", "Kinetic typography", "Sound design", "Premiere Pro", "CapCut", "Photoshop", "Canva"];
+const MQ = ["Edição de Reels", "Motion design", "Kinetic typography", "Sound design", "Legendas animadas", "Portfólio animado", "Storytelling"];
 document.getElementById("mq").innerHTML = [...MQ, ...MQ, ...MQ].map((t) => `<span>${t}</span><span>✦</span>`).join("");
 
 // manifesto words
