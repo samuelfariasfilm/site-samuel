@@ -9,6 +9,7 @@
 <meta property="og:title" content="Samuel Farias — Não é só edição.">
 <meta property="og:description" content="Edição de vídeo e motion design para Reels que prendem até o último segundo.">
 <meta property="og:image" content="assets/v/showreel.jpg">
+<link rel="preload" href="assets/samuel-cartoon.webp" as="image">
 <link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -47,12 +48,10 @@ img,video{display:block;max-width:100%}
 .btn.sec2 .ar{background:#fff;color:#000}
 .btn:hover .ar{transform:rotate(-45deg)}
 
-/* intro: barras de TV */
-#curtain{position:fixed;inset:0;z-index:500;display:flex;pointer-events:none}
-#curtain b{flex:1;height:100%}
-#curtain span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(26px,6vw,80px)/1 var(--disp);letter-spacing:-.04em;color:#000;background:#fff;padding:.25em .5em;border-radius:.3em;white-space:nowrap;overflow:hidden}
-#curtain span i{display:inline-block;font-style:normal}
-
+/* intro: cartoon */
+#curtain{position:fixed;inset:0;z-index:500;background:#000;display:grid;place-items:center;pointer-events:none}
+#curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--bars)}
+#cface{width:min(66vw,440px);filter:drop-shadow(0 0 40px rgba(193,77,255,.45)) drop-shadow(0 0 80px rgba(0,229,255,.25))}
 /* nav */
 nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(1180px,calc(100% - 24px));height:62px;padding:0 10px 0 22px;display:flex;align-items:center;justify-content:space-between;
   border-radius:40px;background:rgba(18,18,24,.7);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.08)}
@@ -255,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
 </head>
 <body>
-<div id="curtain"><b style="background:#fff"></b><b style="background:#FFE600"></b><b style="background:#00E5FF"></b><b style="background:#2BFF6E"></b><b style="background:#FF2BD6"></b><b style="background:#FF2D2D"></b><b style="background:#3D5AFE"></b><span><i>SAMUEL FARIAS</i></span></div>
+<div id="curtain"><img id="cface" src="assets/samuel-cartoon.webp" alt="Samuel Farias"></div>
 <div id="cur"><span>PLAY</span></div>
 
 <nav>
@@ -560,9 +559,10 @@ gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const intro = gsap.timeline();
 if (!reduce) {
-  intro.fromTo("#curtain i", { yPercent: 110 }, { yPercent: 0, duration: .6, ease: "expo.out" }, .15)
-    .to("#curtain span", { scale: .9, opacity: 0, duration: .3, ease: "power3.in" }, "+=.35")
-    .to("#curtain b", { yPercent: -100, duration: .8, ease: "expo.inOut", stagger: .05 }, "-=.1")
+  intro.fromTo("#cface", { scale: .2, rotation: -25, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .8, ease: "back.out(1.7)" }, .1)
+    .to("#cface", { rotation: 6, duration: .14, yoyo: true, repeat: 3, ease: "sine.inOut" }, "+=.05")
+    .to("#cface", { scale: .85, y: -40, duration: .4, ease: "power3.in" }, "+=.2")
+    .to("#curtain", { yPercent: -100, duration: .8, ease: "expo.inOut" }, "-=.25")
     .set("#curtain", { display: "none" });
 } else gsap.set("#curtain", { display: "none" });
 intro.from("h1 .l>span", { yPercent: 115, duration: 1, stagger: .1, ease: "expo.out" }, reduce ? 0 : "-=.45")
