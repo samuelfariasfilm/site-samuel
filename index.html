@@ -269,6 +269,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--c3)}#cur.big span{opacity:1}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 
+
+/* mascote pixel */
+#pxLayer{position:fixed;inset:0;pointer-events:none;z-index:460}
+.pxw{position:fixed;overflow:hidden;pointer-events:none}
+.px{position:absolute;left:0;top:0;width:calc(25px * var(--pz,3));height:calc(31px * var(--pz,3));image-rendering:pixelated;image-rendering:crisp-edges;background-size:100% 100%;will-change:transform}
+.px::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px)}
+@media (max-width:520px){.px{--pz:2.4}}
 .rv{opacity:0;transform:translateY(40px)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#curtain{display:none}.acc{animation:none}}
 
@@ -446,6 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 <footer><div class="wrap"><span>© 2026 Samuel Farias · Edição de vídeo &amp; Motion Design</span><a href="#top">Voltar ao topo ↑</a></div></footer>
 
+<div id="pxLayer" aria-hidden="true"></div>
 <div id="lb" aria-modal="true" role="dialog">
   <button class="x" aria-label="Fechar">×</button>
   <div class="box">
@@ -660,6 +668,70 @@ gsap.set(".card", { opacity: 0 });
 
 // process autostart when visible
 ScrollTrigger.create({ trigger: "#steps", start: "top 75%", once: true, onEnter: () => setStep(0) });
+
+
+// ── mascote pixel: surge por trás do que foi clicado e sai correndo ──
+const PX = { parado: "assets/px/parado.png", a: "assets/px/andando-1.png", b: "assets/px/andando-2.png", pulo: "assets/px/pulando.png" };
+Object.values(PX).forEach((u) => { const i = new Image(); i.src = u; });
+const pxLayer = document.getElementById("pxLayer");
+let pxLive = 0;
+function pxSize() { const z = innerWidth <= 520 ? 2.4 : 3; return { w: 25 * z, h: 31 * z }; }
+function pxEl(frame) { const d = document.createElement("div"); d.className = "px"; d.style.backgroundImage = `url(${PX[frame]})`; return d; }
+function setF(el, f) { el.style.backgroundImage = `url(${PX[f]})`; }
+// corre de (x,y) até fora da tela, alternando os passos
+function pxRun(el, x, y, dir, done) {
+  const { w } = pxSize(), end = dir > 0 ? innerWidth + 40 : -w - 40;
+  gsap.set(el, { x, y, scaleX: dir }); let step = 0;
+  const iv = setInterval(() => setF(el, step++ % 2 ? "a" : "b"), 85);
+  const t = gsap.to(el, { x: end, duration: Math.abs(end - x) / 620, ease: "none", onComplete: () => { clearInterval(iv); el.remove(); pxLive--; done && done(); } });
+  gsap.to(el, { y: y - 4, duration: .085, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  return t;
+}
+// surge de trás do elemento (pela borda de cima), pula e corre
+function pxFrom(target) {
+  if (reduce || pxLive > 2 || !target) return;
+  const r = target.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const { w, h } = pxSize(); pxLive++;
+  const cx = Math.min(Math.max(r.left + r.width * (.25 + Math.random() * .5) - w / 2, 4), innerWidth - w - 4);
+  const top = Math.max(r.top, h + 8);
+  const wrap = document.createElement("div"); wrap.className = "pxw";
+  Object.assign(wrap.style, { left: cx + "px", top: top - h + "px", width: w + "px", height: h + "px" });
+  const el = pxEl("parado"); wrap.appendChild(el); pxLayer.appendChild(wrap);
+  gsap.fromTo(el, { y: h }, { y: 0, duration: .32, ease: "back.out(1.6)", onComplete: () => {
+    wrap.remove(); const free = pxEl("pulo"); pxLayer.appendChild(free);
+    const sx = cx, sy = top - h, dir = sx + w / 2 < innerWidth / 2 ? -1 : 1;
+    gsap.set(free, { x: sx, y: sy, scaleX: dir });
+    gsap.timeline().to(free, { y: sy - h * .55, duration: .22, ease: "power2.out" }).to(free, { y: sy, duration: .2, ease: "power2.in", onComplete: () => pxRun(free, sx, sy, dir) });
+  } });
+}
+// cliques: botões, serviços, ferramentas, etapas, antes x depois, copiar e vídeos
+document.addEventListener("click", (e) => {
+  const v = e.target.closest("[data-open]");
+  if (v) { setTimeout(() => pxFrom(document.querySelector("#lb .ph")), 420); return; }
+  const t = e.target.closest(".btn, .sv, .app, .st, .tog button, .cp, .chip");
+  if (t) setTimeout(() => pxFrom(t.closest(".tog") || t), 60);
+});
+// momentos pontuais: corrida depois da abertura e espiadas ao chegar em seções
+function pxCross(dir = 1) {
+  if (reduce || pxLive > 2) return; pxLive++;
+  const { h } = pxSize(), el = pxEl("a"); pxLayer.appendChild(el);
+  pxRun(el, dir > 0 ? -90 : innerWidth + 20, innerHeight - h - 18, dir);
+}
+function pxPeek() {
+  if (reduce || pxLive > 2) return; pxLive++;
+  const { w, h } = pxSize(), x = innerWidth - w - 22;
+  const wrap = document.createElement("div"); wrap.className = "pxw";
+  Object.assign(wrap.style, { left: x + "px", top: innerHeight - h + "px", width: w + "px", height: h + "px" });
+  const el = pxEl("parado"); wrap.appendChild(el); pxLayer.appendChild(wrap);
+  gsap.timeline({ onComplete: () => { wrap.remove(); pxLive--; } })
+    .fromTo(el, { y: h }, { y: h * .18, duration: .45, ease: "back.out(1.5)" })
+    .call(() => setF(el, "pulo"), null, "+=.35").to(el, { y: 0, duration: .15, yoyo: true, repeat: 1, ease: "power2.out" })
+    .call(() => setF(el, "parado")).to(el, { y: h, duration: .35, ease: "power3.in" }, "+=.5");
+}
+if (!reduce) {
+  setTimeout(() => pxCross(1), 3400);
+  ["#autorais", "#ferramentas", "#contato"].forEach((sel) => ScrollTrigger.create({ trigger: sel, start: "top 55%", once: true, onEnter: () => setTimeout(pxPeek, 300) }));
+}
 
 // magnetic buttons + cursor
 if (matchMedia("(hover:hover)").matches) {
