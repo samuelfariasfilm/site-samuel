@@ -275,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .pxw{position:fixed;overflow:hidden;pointer-events:none}
 .px{position:absolute;left:0;top:0;width:calc(25px * var(--pz,3));height:calc(31px * var(--pz,3));image-rendering:pixelated;image-rendering:crisp-edges;background-size:100% 100%;will-change:transform}
 .px::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px)}
-@media (max-width:520px){.px{--pz:2.4}}
+@media (max-width:520px){.px{--pz:2.8}}
 .rv{opacity:0;transform:translateY(40px)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#curtain{display:none}.acc{animation:none}}
 
@@ -675,7 +675,7 @@ const PX = { parado: "assets/px/parado.png", a: "assets/px/andando-1.png", b: "a
 Object.values(PX).forEach((u) => { const i = new Image(); i.src = u; });
 const pxLayer = document.getElementById("pxLayer");
 let pxLive = 0;
-function pxSize() { const z = innerWidth <= 520 ? 2.4 : 3; return { w: 25 * z, h: 31 * z }; }
+function pxSize() { const z = innerWidth <= 520 ? 2.8 : 3; return { w: 25 * z, h: 31 * z }; }
 function pxEl(frame) { const d = document.createElement("div"); d.className = "px"; d.style.backgroundImage = `url(${PX[frame]})`; return d; }
 function setF(el, f) { el.style.backgroundImage = `url(${PX[f]})`; }
 // corre de (x,y) até fora da tela, alternando os passos
